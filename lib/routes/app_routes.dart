@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop_ease/screens/main_nav_screen.dart';
 import 'package:shop_ease/screens/splash_screen.dart';
 import 'package:shop_ease/screens/welcome_screen.dart';
 
@@ -12,7 +13,7 @@ class AppRoutes {
     return {
       splash: (context) => const SplashScreen(),
       welcome: (context) => const WelcomeScreen(),
-      // main: (context) => const MainNavScreen(),
+      main: (context) => const MainNavScreen(),
       // details: (context) => const ProductDetailsScreen(),
     };
   }

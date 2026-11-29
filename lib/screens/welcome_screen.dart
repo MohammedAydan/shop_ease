@@ -59,7 +59,7 @@ class WelcomeScreen extends StatelessWidget {
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Navigator.pushReplacementNamed(context, AppRoutes.main);
+                    Navigator.pushReplacementNamed(context, AppRoutes.main);
                   },
                   child: const Text('Get Started'),
                 ),
