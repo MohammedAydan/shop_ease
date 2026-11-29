@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;font-family:'Inter',sans-serif;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-bright":"#f8f9fd","on-tertiary-container":"#ffc7a2","on-secondary-fixed-variant":"#693c00","on-primary":"#ffffff","on-primary-container":"#cacfff","surface-tint":"#4355b9","surface-container-low":"#f2f3f7","secondary-container":"#ff9800","tertiary":"#6c3400","on-secondary":"#ffffff","on-tertiary-fixed":"#301400","on-error":"#ffffff","tertiary-container":"#8f4700","surface-container-lowest":"#ffffff","surface-container-high":"#e7e8ec","primary":"#24389c","on-error-container":"#93000a","secondary-fixed-dim":"#ffb870","secondary":"#8b5000","background":"#f8f9fd","on-secondary-fixed":"#2c1600","on-background":"#191c1f","primary-fixed":"#dee0ff","primary-container":"#3f51b5","outline-variant":"#c5c5d4","error":"#ba1a1a","inverse-on-surface":"#eff1f5","outline":"#757684","on-secondary-container":"#653900","inverse-surface":"#2e3134","primary-fixed-dim":"#bac3ff","surface-container-highest":"#e1e2e6","on-tertiary-fixed-variant":"#713700","on-surface":"#191c1f","on-primary-fixed":"#00105c","surface":"#f8f9fd","tertiary-fixed-dim":"#ffb784","on-primary-fixed-variant":"#293ca0","tertiary-fixed":"#ffdcc6","inverse-primary":"#bac3ff","surface-variant":"#e1e2e6","surface-container":"#edeef2","on-tertiary":"#ffffff","error-container":"#ffdad6","surface-dim":"#d9dade","on-surface-variant":"#454652","secondary-fixed":"#ffdcbe"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1rem","space-xl":"1.5rem","space-sm":"0.5rem","gutter":"0.75rem","margin":"1rem","space-xs":"0.25rem","space-md":"0.75rem"},"fontFamily":{"title-lg":["Inter"],"title-sm":["Inter"],"label-md":["Inter"],"body-sm":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"label-sm":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"headline-md":["Inter"],"label-lg":["Inter"]},"fontSize":{"title-lg":["16px",{"lineHeight":"22px","fontWeight":"700"}],"title-sm":["14px",{"lineHeight":"20px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"title-md":["15px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}]}}}}</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><span class="font-headline-md text-headline-md text-on-surface">Explore</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-20 bg-surface flex-1"><div class="flex flex-col w-full gap-space-lg pt-space-md pb-space-xl">
+<!-- Search Bar Form -->
+<form class="flex items-center gap-space-sm w-full" id="explore-search-form" onsubmit="event.preventDefault(); filterProducts();">
+<div class="relative flex-1 min-w-0">
+<input aria-label="Search products" class="w-full h-12 px-space-lg rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md shadow-sm focus:outline-none" id="explore-search-input" placeholder="Search products..." type="search"/>
+</div>
+<button aria-label="Search" class="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl bg-primary-container text-on-primary shadow-sm active:scale-95 transition-transform" type="submit">
+<span class="material-symbols-outlined">search</span>
+</button>
+</form>
+<!-- Horizontal Scrollable Category Chips -->
+<div aria-label="Product categories" class="flex items-center gap-space-sm overflow-x-auto py-space-xs -mx-margin px-margin" id="category-chips" role="tablist">
+<button aria-selected="true" class="category-chip shrink-0 h-11 px-space-lg rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm flex items-center gap-space-xs active:scale-95 transition-all" data-category="Smartphones" type="button">
+<span>Smartphones</span>
+</button>
+<button aria-selected="false" class="category-chip shrink-0 h-11 px-space-lg rounded-full bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm flex items-center gap-space-xs active:scale-95 transition-all" data-category="Laptops" type="button">
+<span>Laptops</span>
+</button>
+<button aria-selected="false" class="category-chip shrink-0 h-11 px-space-lg rounded-full bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm flex items-center gap-space-xs active:scale-95 transition-all" data-category="Fragrances" type="button">
+<span>Fragrances</span>
+</button>
+<button aria-selected="false" class="category-chip shrink-0 h-11 px-space-lg rounded-full bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm flex items-center gap-space-xs active:scale-95 transition-all" data-category="Skincare" type="button">
+<span>Skincare</span>
+</button>
+<button aria-selected="false" class="category-chip shrink-0 h-11 px-space-lg rounded-full bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm flex items-center gap-space-xs active:scale-95 transition-all" data-category="Groceries" type="button">
+<span>Groceries</span>
+</button>
+</div>
+<!-- Results Summary -->
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant" id="results-count">5 results in Smartphones</span>
+<span class="font-label-md text-label-md text-primary-container flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Popular</span>
+</span>
+</div>
+<!-- Vertical ListView of Search Result Cards -->
+<div class="flex flex-col gap-gutter w-full" id="product-list">
+<!-- Card 1 -->
+<article class="product-card flex items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Smartphones" data-title="iPhone 15 Pro Max">
+<img alt="iPhone 15 Pro Max" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Sleek titanium smartphone with edge-to-edge OLED display resting on a clean minimalist white studio surface, soft diffused lighting, subtle cool indigo and silver reflections, crisp commercial product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmTHVTFqYr3QUa8TrKNnDnFGUn5uTTU3zRF92QzP-sywQHyZKIi7gIeghO3rdvMzKmA6V3Zseevo8MmwnYpnI_rL0DjQSHydz_hZze-C2pitwSbUaPe_1noBJW2N3024EkjCbM2ZXUq5N8p3ZVuc1TwZukYDBZXnCORY8BXp67Njy02cFFURt9FpfNsaG1zn4cKOU6pEhHNeQHRw9LL6vQ2srjt_VlJyLpai8QqrM"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">iPhone 15 Pro Max</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Smartphones</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.9</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(1.2k)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$1,199</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="product-card flex items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Smartphones" data-title="Samsung Galaxy S24 Ultra">
+<img alt="Samsung Galaxy S24 Ultra" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Modern flagship Android smartphone in matte phantom black with stylus beside it on a bright studio pedestal, soft natural shadows, clean e-commerce product shot with subtle blue-gray accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA9C1IC1mM6GaFfoSj1HuJ0TppjcX_LdiRnMjBezeooXahs4nAfmGowdo8n1E0wcRlr4oDPueF0EO1ZSn1BPsP00J7kriIeqdb-LWJwE7-I9Stc9ZPyMgeJtU-uJHEUZ8s7ZfByKVWAapE35yjaaTTuBwbmy1ENC_D3whOQhfy5eAOcPiWb38O98Mc6VIWYaTzAQ9s_b4ebX3Zr8drODZiU8z75KPi-641cXCHfMY"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Samsung Galaxy S24 Ultra</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Smartphones</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.8</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(940)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$1,299</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="product-card flex items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Smartphones" data-title="Google Pixel 8 Pro">
+<img alt="Google Pixel 8 Pro" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Minimalist porcelain white smartphone with polished aluminum camera bar, photographed at a slight three-quarter angle on a soft light gray background, bright even studio lighting, modern tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqkgmYofxOylotNSGkmuOjnUkIaeY3kNRUMzhzd2HIznMle0Hoo_r7aPu0wxBfviyNu_AUa1dvODGJrqou4YGIWjv5x6Jb7waxxWGXH3vRGxwlcpRImx2d5zCOHGTD_GVuhYfGjt-EAY0kVL1KQqIAeQ4JsUB-QoZjZo5c1Wx68fMXzE_7YfhEec5iFXhhbmKdhf2dS3qg6_R_D7PqBhXaWWpkgtuluwY5hoWHh_E"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Google Pixel 8 Pro</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Smartphones</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.7</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(680)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$999</span>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="product-card flex items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Smartphones" data-title="OnePlus 12 5G">
+<img alt="OnePlus 12 5G" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Sleek emerald-tinted glass smartphone with circular camera module, resting on a clean white surface with soft studio highlights, crisp commercial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm0ehWa7cNTEG5ap1XCrlu7qP4UgbPQCWK6EuQcU-JwNseby35yzd0dmyNzb8OkolB3yslOxWaqrilwPoLeGsJs4dhgwmxsOWQz1rgiqOYCQCJkrpoC6SwxPjfMTL9EP2XeneqjzgCHzNVPpLHX9yhMYmNDyRdYXkhH2cEinPC8nNWjo83TftO-CUZ1pMKqhB0B_VHx_8ih5t8Rwe5TyRQcblCpv8aWh6pWg-5-JI"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">OnePlus 12 5G</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Smartphones</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.6</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(410)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$799</span>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="product-card flex items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Smartphones" data-title="Nothing Phone (2)">
+<img alt="Nothing Phone (2)" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Transparent-back modern smartphone showing minimalist geometric internal details on a clean white studio backdrop, soft diffused lighting, contemporary industrial design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhKcWZXHEoa4d5I1toRpbupgMhH_NuA_KS5j3-HUiU0Nk8yySHJd8601cI_ulDs2tTD_LBcEM1p4nLOEZUJTnfj2TldOAUvi6IGDypHK2C3c3FRrS2OuoZUDIqfHKtQZ_BFEKJN4bfSbGf-LC0--RexXUx8AIErIkmvzC0qu0sizprgJorqgjeeXNWlAdqq22k-givczeqHgWWxuggdYHAy1aJqVPxKrjd6htjRl4"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Nothing Phone (2)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Smartphones</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(325)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$599</span>
+</div>
+</article>
+<!-- Hidden Category Items for Interactive Filtering -->
+<article class="product-card hidden items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Laptops" data-title="MacBook Air M3 13-inch">
+<img alt="MacBook Air M3 13-inch" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Ultra-thin silver aluminum laptop open at a 110-degree angle on a clean white desk, soft studio lighting, crisp minimalist commercial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9V8jz5lbr1Jg0RBvpzYGjZmA5I7l4G2LqHJPshZsINWHlZgS56e3eMjeMI21goDFt-YskPn8b5yHa35BNYBP953K9CFKQRz0j9w1VPQiMjpwA2w1gsh8d2f-lHPIMG8p6zJlOYfaS6uK2Vm-_0DwD2UgGLGnr_8iZ9yQMziVUlE_48Du6u39yvE01BgJd6k7jbfR0p0DyQOvAqbUbD3qLQwNAhA77RDPxUGmrt-E"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">MacBook Air M3 13-inch</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Laptops</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.9</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(850)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$1,099</span>
+</div>
+</article>
+<article class="product-card hidden items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Fragrances" data-title="Bleu de Chanel Eau de Parfum">
+<img alt="Bleu de Chanel Eau de Parfum" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Luxury deep midnight-blue glass perfume bottle with minimalist silver cap on a bright white studio pedestal, soft reflections, high-end editorial product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzR0X1Jrq716sJp4qqa2If_fvLQMuymkiHHdkSD-mUr_4cCMbzP5iOqBoBOKpur5Cyvjio5FeQ114faftZU6vZhhVcm1s0SJcPab40Gh9siY_HkumDVeXUeNz7h2ivUoXVM1MFFUW7BwQVgG3AXKRk3V8nq1Gz_jcUNQLLmEA9WIbpTrpiH0mkqs-QOiGJXh7eeHc17QqPcN6DIFhlr6CSaDQSRnT6gCNIRfFXYzk"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Bleu de Chanel Eau de Parfum</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Fragrances</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.8</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(610)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$165</span>
+</div>
+</article>
+<article class="product-card hidden items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Skincare" data-title="La Roche-Posay Hydrating Serum">
+<img alt="La Roche-Posay Hydrating Serum" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Clean clinical skincare dropper bottle in frosted blue-tinted glass on a crisp white surface, soft natural daylight, fresh minimalist beauty photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFxByfayGSpZhCUvJuV831bxRNZLlQ3uS7EQB5QbbcFUJiLyNcabqvLzja_zMPRfMWI5vd0p77NSgK2y4qEPHpSijchWvvFVZAXZfpSRVTgoN4ValnT8z_gQQZdDpZJDzwv6kzBSFu3ps2IHmHn7XFJQ9sOxsaokLHB1s5A9QgSCmcuG5_9QrINZkPmIx-W8DKBdtGZdXOYXQr9_SlksGJXt224PenBbi22Sgv01s"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">La Roche-Posay Hydrating Serum</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Skincare</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.7</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(520)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$39</span>
+</div>
+</article>
+<article class="product-card hidden items-center gap-space-md w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm active:scale-[0.99] transition-transform cursor-pointer" data-category="Groceries" data-title="Organic Matcha Green Tea Powder">
+<img alt="Organic Matcha Green Tea Powder" class="w-20 h-20 shrink-0 rounded-lg object-cover bg-surface-container" data-alt="Minimalist matte white tin of ceremonial organic matcha green tea powder next to a small bamboo scoop on a bright clean surface, soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyZvYIAuV0AMY7cCIr2i2UPOfKHiL1o2qeAVZhdXkLIvrRB8FSUo-VSHdNmSv3iR20zwdouMfNqUe_XZlI2IYOilUP4bKs6DH-Zprj_t-9VleeRcq-DlsykaDaUL6CcjzIeOShFvvKr272Z05z7lnstmyzf1g_aQuY6PmRUNziuHg-VjH8yVNPZ-X4yhqrSTRuVGr6BopOCYRzwcG3bHia0yHPS1YEylAk9ltDFFw"/>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Organic Matcha Green Tea Powder</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Groceries</p>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.9</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(290)</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end justify-center pl-space-sm">
+<span class="font-title-lg text-title-lg text-primary-container">$28</span>
+</div>
+</article>
+<!-- Empty State (hidden by default) -->
+<div class="hidden flex-col items-center justify-center text-center py-space-xl px-space-lg rounded-xl bg-surface-container-lowest shadow-sm gap-space-sm" id="empty-state">
+<span class="material-symbols-outlined text-primary-container text-[40px]">search_off</span>
+<p class="font-title-md text-title-md text-on-surface">No products found</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Try adjusting your search or selecting another category.</p>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const chips = document.querySelectorAll('.category-chip');
+    const cards = document.querySelectorAll('.product-card');
+    const searchInput = document.getElementById('explore-search-input');
+    const resultsCount = document.getElementById('results-count');
+    const emptyState = document.getElementById('empty-state');
+    let activeCategory = 'Smartphones';
+
+    window.filterProducts = function () {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        const cardTitle = (card.getAttribute('data-title') || '').toLowerCase();
+        const matchesCategory = cardCat === activeCategory;
+        const matchesQuery = !query || cardTitle.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+        }
+      });
+
+      resultsCount.textContent = visibleCount === 1
+        ? `1 result in ${activeCategory}`
+        : `${visibleCount} results in ${activeCategory}`;
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeCategory = chip.getAttribute('data-category');
+        chips.forEach((c) => {
+          const isSelected = c === chip;
+          c.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            c.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+            c.classList.add('bg-primary-container', 'text-on-primary');
+          } else {
+            c.classList.remove('bg-primary-container', 'text-on-primary');
+            c.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          }
+        });
+        window.filterProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', window.filterProducts);
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container"><div class="flex justify-around items-center h-20 px-margin"><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined">home</span><span class="font-label-md text-label-md">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-md py-space-sm transition-colors text-primary-container" data-path="explore" href="#"><span class="material-symbols-outlined">explore</span><span class="font-label-md text-label-md">Explore</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined">shopping_cart</span><span class="font-label-md text-label-md">Cart</span></a></div></nav></body></html>
